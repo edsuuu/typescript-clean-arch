@@ -1,0 +1,39 @@
+{
+  "name": "typescript-clean-arch",
+  "version": "1.0.0",
+  "description": "clean arch with typecript",
+  "homepage": "https://github.com/edsuuu/typescript-clean-arch#readme",
+  "bugs": {
+    "url": "https://github.com/edsuuu/typescript-clean-arch/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edsuuu/typescript-clean-arch.git"
+  },
+  "license": "ISC",
+  "author": "edsuuu",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "ts-node-dev --env-file=file --respawn --transpile-only src/server.ts",
+    "key:generate": "npx jiti src/config/scripts/generate-key.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "mysql2": "^3.20.0",
+    "ts-node-dev": "^2.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.4.0",
+    "jiti": "^2.6.1",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.57.2"
+  }
+}
