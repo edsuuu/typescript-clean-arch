@@ -16,17 +16,26 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "ts-node-dev --env-file=file --respawn --transpile-only src/server.ts",
-    "key:generate": "npx jiti src/config/scripts/generate-key.ts"
+    "dev": "node --env-file=.env --watch --import jiti/register src/main.ts",
+    "key:generate": "npx jiti src/config/scripts/generate-key.ts",
+    "migrate": "npx jiti src/infra/database/migration-runner.ts",
+    "migrate:fresh": "npx jiti src/infra/database/migration-runner.ts --fresh",
+    "migrate:rollback": "npx jiti src/infra/database/migration-runner.ts rollback",
+    "lint": "eslint ."
   },
   "dependencies": {
     "dotenv": "^17.3.1",
     "mysql2": "^3.20.0",
-    "ts-node-dev": "^2.0.0"
+    "reflect-metadata": "^0.2.2",
+    "ts-node-dev": "^2.0.0",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^25.5.0",
+    "@types/winston": "^2.4.4",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",

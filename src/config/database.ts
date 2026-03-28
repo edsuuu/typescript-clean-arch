@@ -1,10 +1,10 @@
-import mysql from "mysql2/promise";
+import mysql, { type Pool } from "mysql2/promise";
 
 import { env } from "./env.js";
 
 class Database {
     private static instance: Database;
-    private pool: mysql.Pool | null = null;
+    private pool: Pool | null = null;
 
     private constructor() {}
 
@@ -16,48 +16,41 @@ class Database {
     }
 
     public async connect(): Promise<void> {
-        const config = env.database;
+        const config = {
+            host: env.database.host,
+            user: env.database.username,
+            password: env.database.password,
+            port: Number(env.database.port),
+        };
 
-        try {
-            console.log(
-                `Conectando ao banco ${config.database} em ${config.host}:${config.port}...`,
-            );
+        const connection = await mysql.createConnection(config);
+        await connection.query(
+            `CREATE DATABASE IF NOT EXISTS ${env.database.database}`,
+        );
+        await connection.end();
 
-            this.pool = mysql.createPool({
-                host: config.host,
-                port: config.port,
-                user: config.username,
-                password: config.password,
-                database: config.database,
-                waitForConnections: true,
-                connectionLimit: 10,
-                queueLimit: 0,
-            });
+        this.pool = mysql.createPool({
+            ...config,
+            database: env.database.database,
+            waitForConnections: true,
+            connectionLimit: 10,
+            queueLimit: 0,
+        });
 
-            const connection = await this.pool.getConnection();
-            connection.release();
-
-            console.log("Conexão MySQL estabelecida com sucesso.");
-        } catch (error) {
-            console.error("Erro ao conectar ao MySQL:", error);
-            throw error;
-        }
+        console.log(`[Database] Conectado ao banco`);
     }
 
-    public getPool(): mysql.Pool {
+    public getPool(): Pool {
         if (!this.pool) {
-            throw new Error(
-                "Pool de conexão não inicializado. Chame connect() primeiro.",
-            );
+            throw new Error("Pool de conexões não inicializado.");
         }
         return this.pool;
     }
 
-    public async disconnect(): Promise<void> {
+    public async close(): Promise<void> {
         if (this.pool) {
-            console.log("Fechando pool de conexões MySQL...");
             await this.pool.end();
-            this.pool = null;
+            console.log("[Database] Pool de conexões fechado.");
         }
     }
 }

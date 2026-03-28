@@ -9,6 +9,8 @@
         // See also https://aka.ms/tsconfig/module
         "module": "NodeNext",
         "target": "ESNext",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
 
         "lib": ["ESNext"],
         "types": ["node"],
@@ -40,5 +42,9 @@
         "noUnusedParameters": true,
 
         "skipLibCheck": true
+    },
+    "ts-node": {
+        "esm": true,
+        "experimentalSpecifiers": true
     }
 }
